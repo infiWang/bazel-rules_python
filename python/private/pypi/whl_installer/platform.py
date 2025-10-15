@@ -44,6 +44,7 @@ class Arch(Enum):
     ppc = 4
     s390x = 5
     arm = 6
+    riscv64 = 7
     amd64 = x86_64
     arm64 = aarch64
     i386 = x86_32
@@ -273,6 +274,8 @@ class Platform:
             return ""
         elif self.arch == Arch.ppc64le:
             return "ppc64le"
+        elif self.arch == Arch.riscv64:
+            return "riscv64"
         elif self.arch == Arch.s390x:
             return "s390x"
         else:
