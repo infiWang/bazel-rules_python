@@ -130,6 +130,9 @@ def _toolchain_aliases_impl(rctx):
     (os_name, arch) = _get_host_os_arch(rctx, logger)
 
     host_platform = _get_host_platform(os_name, arch)
+    python_version_kind = rctx.attr.python_version_kind
+    if python_version_kind == "ft":
+        host_platform += "-freethreaded"
 
     is_windows = (os_name == WINDOWS_NAME)
     python3_binary_path = "python.exe" if is_windows else "bin/python3"
@@ -233,6 +236,10 @@ actions.""",
             doc = "List of platforms for which aliases shall be created",
         ),
         "python_version": attr.string(doc = "The Python version."),
+        "python_version_kind": attr.string(
+            doc = "Python version kind, e.g. ft (free-threaded)",
+            default = ""
+        ),
         "user_repository_name": attr.string(
             mandatory = True,
             doc = "The base name for all created repositories, like 'python38'.",

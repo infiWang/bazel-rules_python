@@ -86,6 +86,7 @@ def python_register_toolchains(
     minor_mapping = minor_mapping or MINOR_MAPPING
 
     python_version = full_version(version = python_version, minor_mapping = minor_mapping)
+    python_version_kind = kwargs.pop("python_version_kind", "")
 
     toolchain_repo_name = "{name}_toolchains".format(name = name)
 
@@ -165,6 +166,7 @@ def python_register_toolchains(
     toolchain_aliases(
         name = name,
         python_version = python_version,
+        python_version_kind = python_version_kind,
         user_repository_name = name,
         platforms = loaded_platforms,
     )
